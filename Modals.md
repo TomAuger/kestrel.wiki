@@ -42,9 +42,9 @@ Modal has focus.
 Throwing a Modal
 ----------------
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```actionscript
 public function setModal(modalText:String, ... modalArgs):void
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
 
     Gets a Modal from the ModalFactory according to the `modalArgs` you specify
     (see below). Sets this Modal as the current dialog, clearing the previous
