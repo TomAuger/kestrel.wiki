@@ -40,4 +40,36 @@ package
 }
 ```
 
-Set this up as your Document Class in the ActionScript settings inside Flash CC.
+Set this up as your Document Class in the ActionScript settings inside Flash CC, and do your first Debug Publish!
+
+### Your first Debug Publish to device
+
+1. Make sure your device is connected via iTunes, and that it's the right kind of device (iPad if you're developing an iPad app, etc)
+2. File > AIR for iOS Settings
+3. Check settings under General (see Flash documentation for more info)
+4. Deployment: set up your certificate and provisioning profile (see Apple Developer website for more info)
+5. iOS Deployment type: Devicve debugging in interpreter mode (for fastest feedback)
+6. Post publishing check "Install application on the connected iOS device"
+7. Check the checkbox next to the name of your connected device.
+8. Press OK (DON'T press Publish).
+9. Debug > Debug Movie > On device via USB > Check the name of your device. (CTRL + SHIFT + Enter subsequent times)
+10. "IPA file has been installed on the connected iOS device successfully." (Press OK)
+11. Launch the app on your iDevice, and wait for it to connect to the debugger.
+
+If all goes well, you should see the first "screen" of your app, and in the Output tab of your Flash CC, you should see some debugging information that Kestrel is giving you, such as the OS type and version, screen size and resolution, device model and some App state traces.
+
+And you should see your first Kestrel notice: "Abstract method initialize() should be over-ridden in child App classes." That's telling you that what you should do next is create an `initialize()` method inside your new `App` class, and that's where your customization of your Kestrel app will start!
+
+### Publishing error messages
+
+If things went that smoothly for me the first time I ever tried to publish an iOS device to my iPhone, I probably wouldn't have written Kestrel, so don't be disheartened. It's usually one of a handful of things:
+
+* Your certificates are not right (out of date or expired, your device has not been added to the Provisioning profile, your certificate and profile don't match etc). You usually get an "Application Verification Error" with these types of problems
+
+* Flash is just being a pain "PackageInspection Error". This can usually be solved by just trying again without making any changes, or by choosing control > Clear Publish Cache and then debugging again.
+
+See more in this Wiki about troubleshooting errors (yet to be written).
+
+## Overriding initialize()
+
+
