@@ -22,4 +22,22 @@ Once you're all set up with your directory structure and your Apple certificates
 
 If you have the same directory structure as described in "Setting Up" (above) you should have a `src` folder. Create a new class inside this folder, and have it extend `AppBase` (`com.zeitguys.mobile.app.AppBase`).
 
-Set this up as your Document Class in the ActionScript settings inside your Flash IDE.
+``` ActionScript3
+package 
+{
+	import com.zeitguys.mobile.app.AppBase;
+	
+	/**
+	 * My awesome Kestrel app Main entry point.
+	 * 
+	 * @author Tom Auger
+	 */
+	public class App extends AppBase {
+		public function App() {
+			super();
+		}
+	}
+}
+```
+
+Set this up as your Document Class in the ActionScript settings inside Flash CC.
