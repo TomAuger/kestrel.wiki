@@ -1,4 +1,4 @@
-Localization (l10n) is the process of making multiple versions of the app available in different languages. How the app decides which language to select is up to you - but generally you want to query the device's language and use that as a starting point.
+Localization (l10n) is the process of making a single app multi-lingual. How the app decides which language to select is up to you - but generally you want to query the device's language and use that as a starting point.
 
 ## Localization principles
 
