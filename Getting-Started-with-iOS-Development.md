@@ -66,10 +66,17 @@ If things went that smoothly for me the first time I ever tried to publish an iO
 
 * Your certificates are not right (out of date or expired, your device has not been added to the Provisioning profile, your certificate and profile don't match etc). You usually get an "Application Verification Error" with these types of problems
 
-* Flash is just being a pain "PackageInspection Error". This can usually be solved by just trying again without making any changes, or by choosing control > Clear Publish Cache and then debugging again.
+* Flash is just being a pain ("PackageInspection Error"). This can usually be solved by just trying again without making any changes, or by choosing control > Clear Publish Cache and then debugging again.
 
 See more in this Wiki about troubleshooting errors (yet to be written).
 
-## Overriding initialize()
+## Next Steps
 
+Kestrel's `AppBase` class has done and set up a ton of stuff for you, such as what happens when the user switches to take a phone call, or changes device orientation. But you can harness so much more. Here are some things you'll want to learn about to take advantage of the Kestrel framework:
 
+* Handling different Operating Systems (iOS, Android etc)
+* Setting up your ScreenList and switching between Screens
+* Handling animated screen Transitions
+* Adding interactive Assets to your Screens
+* Localizing your app (supporting multiple languages)
+* Setting up and using Modals and Alerts
