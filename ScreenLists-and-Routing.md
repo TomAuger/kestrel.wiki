@@ -133,4 +133,4 @@ In the code sample above, we define 3 ScreenViews. The constructor's only argume
 
 #### What's next
 
-To learn how to define custom Screens, check out [[Custom Screens and defining Assets]] elsewhere in this wiki.
+To learn how to define custom Screens, check out [[Creating Screens and defining Assets]] elsewhere in this wiki.
