@@ -64,7 +64,7 @@ package {
 		}
 	}
 }
-'''
+```
 
 This scaffolding implements `getScreenbundles()` in accordance with the `IScreenList` interface "contract", and returns a (empty) Vector of `<ScreenBundle>`s. At the moment, not terribly useful.
 
