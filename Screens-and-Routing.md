@@ -85,3 +85,48 @@ The Main Screen Bundle (curiously named `MainScreenBundle`) is only defined once
 > This last point is important to remember if you add anything to "the Stage" before you've defined your ScreenList - it will be stripped out and will disappear, much to your consternation. Lesson learned: wait until after you've called `set screenList()` before doing anything at all with the Stage.
 >
 > AppBase runs into this very issue with its `set transitionManager()` (called by `initializeTransitionManager()`) - which needs to run *after* the ScreenList has been defined. For that reason, `initializeTransitionmanager()` is actually called within `set screenList()` and after the Router has processed the ScreenList.
+
+In the following code, we've added to our `ScreenList` class, and actually defined our `MainScreenBundle`. As defined by our ScreenList, our MainScreenBundle defines three Screens (`ScreenView` instances) that correspond to three MovieClips we have created on our main timeline in our main FLA, with the following instance names: "first_run", "settings" and "home".
+
+```ActionScript3
+package {
+	import com.zeitguys.mobile.app.model.IScreenList;
+	import com.zeitguys.mobile.app.model.MainScreenBundle;
+	import com.zeitguys.mobile.app.model.ScreenBundle;
+	import com.zeitguys.mobile.app.view.ScreenView;
+	
+	/**
+	 * The complete list of screens that are available to the App.
+	 * 
+	 * @author Tom Auger
+	 */
+	public class ScreenList implements IScreenList {
+		
+		public function ScreenList() { }
+		
+		/* INTERFACE com.zeitguys.mobile.app.model.IScreenList */
+		public function getScreenBundles():Vector.<ScreenBundle> {
+			return new <ScreenBundle>[
+				new MainScreenBundle("main", new <ScreenView>[
+					new ScreenView("first_run"),
+					new ScreenView("settings"),
+					new ScreenView("home")
+				])
+			];
+		}
+	}
+}
+```
+
+## ScreenViews
+
+The `ScreenView` class, defined in `com.zeitguys.mobile.app.view` inherits from `ViewBase` and is the base class for all Screens in your app. ScreenViews are very powerful an represent a huge proportion of the business logic of the Kestrel framework. ScreenViews:
+
+* can dispatch all sort of events at different times, such as when they are loaded, when the screen is ready, when the screen is activated or deactivated
+* can define any number of Assets (`AssetView` instances) that get automatically activated and deactivated when the Screen gets activated or deactivated
+* have a reference to the Router, so a screen can trigger a switch to some other screen elsewhere in the App, depending on user interactions on that Screen
+* can define a default Transition for when you leave the screen
+* can access `screenArgs` - arguments that allow one Screen to communicate with the Screen that it transitions to so you can get a Screen to behave differently depending on which Screen it's coming from
+* will automatically localize all its assets
+
+In the code sample above, we define 3 ScreenViews. The constructor's only argument is the instance name of the MovieClip on the main timeline of the ScreenBundle's FLA. After the ScreenBundle has been loaded (or right away, in the case of the MainScreenBundle), the ScreenView looks through its ScreenBundle's SWF and attempts to locate the MovieClip that it corresponds to. If a MovieClip with that name is not found, you'll get a `FlashConstructionError` (a custom error type unique to Kestrel that tells you there's something wrong with the way your FLA is constructed: some required DisplayObject is missing, or is not parented properly).
