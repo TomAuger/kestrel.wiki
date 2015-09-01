@@ -130,3 +130,7 @@ The `ScreenView` class, defined in `com.zeitguys.mobile.app.view` inherits from 
 * will automatically localize all its assets
 
 In the code sample above, we define 3 ScreenViews. The constructor's only argument is the instance name of the MovieClip on the main timeline of the ScreenBundle's FLA. After the ScreenBundle has been loaded (or right away, in the case of the MainScreenBundle), the ScreenView looks through its ScreenBundle's SWF and attempts to locate the MovieClip that it corresponds to. If a MovieClip with that name is not found, you'll get a `FlashConstructionError` (a custom error type unique to Kestrel that tells you there's something wrong with the way your FLA is constructed: some required DisplayObject is missing, or is not parented properly).
+
+#### What's next
+
+To learn how to define custom Screens, check out [[Custom Screens and defining Assets]] elsewhere in this wiki.
