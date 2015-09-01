@@ -10,4 +10,61 @@ How you handle Screens is up to you and how you design your app flow. Kestrel is
 
 Screens are created initially in Flash and brought into your app either in the main FLA that you compile, or in additional pre-compiled SWFs (called ScreenBundles) that are loaded in at runtime by the AssetLoader. A ScreenBundle is an FLA comprised of one or more Screens that is compiled to an SWF. Your app can leverage any number of ScreenBundles, or can simply consist of the main FLA.
 
-Each Screen is contained in its own MovieClip that sits on the stage of its FLA on Frame 1.
+Each Screen is contained in its own MovieClip that sits on the stage of its FLA on Frame 1. Generally, it is a best practice to create one Layer per Screen. That way you can show/hide your layers (screens) and lock them. If you do choose to hide your layers, make sure that when you publish your FLA, you leave "Include Hidden Layers" checked in your Publish Settings!
+
+[[images/fla_screen_layers.JPG]]
+
+*The screenshot above shows an example of a Timeline in an FLA that defines 9 screens, each on its own layer, with each layer conveniently named.*
+
+### Screen Naming
+
+Screens are identified by their MovieClip's **instance name**. Within a ScreenBundle, each Screen must have a **unique instance name** in order to be able to be associated with the correct MovieClip. To give a Screen an instance name in Flash, select the MovieClip, open the Properties tab and type a unique name in the "<Instance Name>" input area.
+
+It's a best practice to not use spaces or special characters in your Screen names. To further distinguish them from ActionScript objects or method names, use underscores ("_") to separate words, as opposed to "camelCase". Some examples of screen names are: "loading_screen", "home", "options", "about_this_app".
+
+### Screens and Bundles
+
+Screens are organized into ScreenBundles. Each ScreenBundle corresponds exactly to an FLA that has been compiled into an SWF (either the main FLA, or additional SWFs that are packaged with the app and loaded some time during the running of the app).
+
+Take some time to plan the organization of your ScreenBundles. The Screens in a ScreenBundle should be logically related in a workflow. For example, you might have your initial ScreenBundle that is part of the main FLA, and contains your loader screen, a "welcome" or "start" screen, and maybe an "options" screen. Then, if your App has a number of distinct sections to it, each with its own workflow, each of those sections might warrant a ScreenBundle of its own.
+
+### Main FLA ScreenBundle
+
+The main FLA ScreenBundle is a special case - it is part of the compiled app code that is loaded upon launching of the app and gets stored in memory *before* any of the App logic even starts up. The bigger the payload, the longer it takes before you app becomes responsive. On iOS, your app will just show the default Startup PNG until the entire FLA has been loaded, so the bigger the FLA, the longer your users will have to wait before they see anything happening at all. If this load time gets too long, users might think the app has crashed.
+
+Unless your app has a small number of screens, it is recommended to limit the number of screens in the main FLA to a loader screen, a welcome screen, and maybe your options screen(s). This ensures a snappy app launch, and allows you to leverage the AssetLoader to full effect, possibly adding a progress bar to indicate loading progress, or even deferring the loading of other ScreenBundles until they become necessary later in the app workflow.
+
+## Defining your ScreenList
+
+The ScreenList is a special Class that you create and pass into your App by assigning it to the special `screenList` property (which is actually a `setter`, and does a number of things as soon as you assign to it). The ScreenList defines the complete list of all Screens you would like your App's Router to have access to.
+
+The ScreenList also kicks off the loading of any additional ScreenBundle SWFs, adding them to the AssetLoader's queue to be loaded one at a time prior to your App being "ready" for action (the `appReady()` hook).
+
+Your ScreenList must implement the `IScreenList` interface, which currently only requires a single public function: `getScreenBundles()` that returns a Vector of type `<ScreenBundle>`. If you're not familiar with Vectors, look them up in the ActionScript reference, but they're essentially a typed Array.
+
+Here's a basic scaffolding for a ScreenList class that implements IScreenList. Use this as the starting point for your own ScreenList.
+
+```ActionScript3
+package {
+	import com.zeitguys.mobile.app.model.IScreenList;
+	import com.zeitguys.mobile.app.model.ScreenBundle;
+	
+	/**
+	 * The complete list of screens that are available to the App.
+	 * 
+	 * @author Tom Auger
+	 */
+	public class ScreenList implements IScreenList 
+	{
+		
+		public function ScreenList() {
+			
+		}
+		
+		/* INTERFACE com.zeitguys.mobile.app.model.IScreenList */
+		public function getScreenBundles():Vector.<ScreenBundle> {
+			
+		}
+	}
+}
+
