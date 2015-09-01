@@ -1,0 +1,1 @@
+This section deals with the creation of custom ScreenViews that define interactive, localizable assets, created in the Flash IDE. To see how Screens are brought into your App, take a look at [[ScreenLists and Routing]], elsewhere in this Wiki.
