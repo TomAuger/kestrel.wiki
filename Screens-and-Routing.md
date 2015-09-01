@@ -54,17 +54,32 @@ package {
 	 * 
 	 * @author Tom Auger
 	 */
-	public class ScreenList implements IScreenList 
-	{
+	public class ScreenList implements IScreenList {
 		
-		public function ScreenList() {
-			
-		}
+		public function ScreenList() { }
 		
 		/* INTERFACE com.zeitguys.mobile.app.model.IScreenList */
 		public function getScreenBundles():Vector.<ScreenBundle> {
-			
+			return new <ScreenBundle>[ ];
 		}
 	}
 }
+'''
 
+This scaffolding implements `getScreenbundles()` in accordance with the `IScreenList` interface "contract", and returns a (empty) Vector of `<ScreenBundle>`s. At the moment, not terribly useful.
+
+## Defining ScreenBundles
+
+ScreenBundles are...
+
+### Defining the Main Screen Bundle
+
+The Main Screen Bundle (curiously named `MainScreenBundle`) is only defined once, and is used to define all the screens that are contained in the main FLA that compiles into your app. If your main FLA contains nothing other than a loader, then you don't need to instantiate a `MainScreenBundle` at all.
+
+`MainScreenBundle` extends `ScreenBundle`, but it does a couple of things differently:
+
+* it already contains a reference to its SWF (your App, in this case), and it does not add its SWF path to the AssetLoader's queue for loading.
+
+* it strips out all direct children of the main SWF's root, namely all your Screens that you have on the Stage in your main FLA.
+
+> This last point is important to remember if you add anything to "the Stage" before you've defined your ScreenList - it will be stripped out and will disappear, much to your consternation. Lesson learned: wait until at least `AppBase.initialize()` before doing anything at all with the Stage.
