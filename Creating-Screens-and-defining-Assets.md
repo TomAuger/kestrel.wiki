@@ -93,7 +93,7 @@ package screens
 		}
 		
 		override protected function defineAssets():void {
-			registerAsset(new AssetView("settings"));
+			registerAsset(new AssetView("settings_button"));
 		}
 	}
 }
