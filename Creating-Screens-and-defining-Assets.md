@@ -33,9 +33,9 @@ Following is a list of the hooks in the order they are called, along with a quic
 
 1. *onClipLoaded*: very rarely used. The Screen's Bundle has been loaded and the MovieClip associated with this Screen has been assigned to _clip, but the clip may not yet be on any stage, so don't use any reference to stage here. *Called once only.*
 
-2. *initStage*: rarely used. The Screen has just been added to stage, **possibly a long time before the screen is ever displayed or used**. This is NOT a good place to initialize the model, or do things that should happen _every time_ we (re)visit this screen, because init() will typically only be called ONCE. *Called once only.*
+2. *initStage*: rarely used. The Screen has just been added to stage, *possibly a long time before the screen is ever displayed or used*. This is NOT a good place to initialize the model, or do things that should happen _every time_ we (re)visit this screen, because init() will typically only be called ONCE. *Called once only.*
 
-3. **defineAssets**: always used. The Screen has been added to the stage and it's time to connect all the DisplayObjects created in Flash with the AssetView classes that give them functionality. Nearly every Screen you create will have a unique collection of Assets that need to be connected to the Screen. This is the right place to do it. *Called once only.*
+3. **defineAssets**: always used. The Screen has been added to the stage and it's time to connect all the DisplayObjects created in Flash with the AssetView classes that give them functionality. **This is where you define your AssetViews**. Nearly every Screen you create will have a unique collection of Assets that need to be connected to the Screen. This is the right place to do it. *Called once only.*
 
 4. setupBeforeLocalize: sometimes used. This is called every time the Screen is switched to, *before* the localization phase. Use this method to setup things that the localizer needs to know about. *Called once per switch.*
 
@@ -62,3 +62,7 @@ Following is a list of the hooks in the order they are called, along with a quic
 15. **deactivate**: often used. Called under various conditions: the app is paused, the app goes modal, the screen starts to transition out because of a router screen switch. **This is where you should unregister event listeners** that your Screen has registered against its Assets. *Potentially called multiple times.* 
 
 16. *onTransitionOut*: sometimes used. Called *after* `deactivate` but before any Transition start. Assume all event listeners are killed, etc. *Called once per switch.*
+
+## Defining Assets
+
+Assets extend `AssetView`, and are registered with your Screen during the `defineAssets` phase (using the `defineAssets` hook). It's important to properly register Assets with the Screen so that the Screen can automatically localize, activate and deactivate the assets at the right times in the Screen's lifecycle.
