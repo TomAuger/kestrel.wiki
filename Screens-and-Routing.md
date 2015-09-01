@@ -82,4 +82,6 @@ The Main Screen Bundle (curiously named `MainScreenBundle`) is only defined once
 
 * it strips out all direct children of the main SWF's root, namely all your Screens that you have on the Stage in your main FLA.
 
-> This last point is important to remember if you add anything to "the Stage" before you've defined your ScreenList - it will be stripped out and will disappear, much to your consternation. Lesson learned: wait until at least `AppBase.initialize()` before doing anything at all with the Stage.
+> This last point is important to remember if you add anything to "the Stage" before you've defined your ScreenList - it will be stripped out and will disappear, much to your consternation. Lesson learned: wait until after you've called `set screenList()` before doing anything at all with the Stage.
+>
+> AppBase runs into this very issue with its `set transitionManager()` (called by `initializeTransitionManager()`) - which needs to run *after* the ScreenList has been defined. For that reason, `initializeTransitionmanager()` is actually called within `set screenList()` and after the Router has processed the ScreenList.
