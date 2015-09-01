@@ -63,6 +63,39 @@ Following is a list of the hooks in the order they are called, along with a quic
 
 16. *onTransitionOut*: sometimes used. Called *after* `deactivate` but before any Transition start. Assume all event listeners are killed, etc. *Called once per switch.*
 
-## Defining Assets
+## Registering Assets
 
 Assets extend `AssetView`, and are registered with your Screen during the `defineAssets` phase (using the `defineAssets` hook). It's important to properly register Assets with the Screen so that the Screen can automatically localize, activate and deactivate the assets at the right times in the Screen's lifecycle.
+
+Register assets with a Screen by calling `ScreenView.registerAsset()`, and passing it an `AssetView` instance.
+
+In the example below, we have defined a Screen called `MainHomeScreen`, which extends `ScreenView`. We override the `defineAssets` method, so we can call `registerAsset()`, passing it a new `AssetView` instance:
+
+```ActionScript3
+package screens 
+{
+	import assets.MainStartButtons;
+	import com.zeitguys.mobile.app.model.ScreenBundle;
+	import com.zeitguys.mobile.app.view.asset.AssetView;
+	import com.zeitguys.mobile.app.view.ScreenView;
+	
+	/**
+	 * App main "Home" screen. Displayed every time the app is launched (except the very first time,
+	 * where we display the "First Run" screen instead.
+	 * 
+	 * @author Tom Auger
+	 */
+	public class MainHomeScreen extends ScreenView {
+		
+		public function MainHomeScreen(clip:*, bundle:ScreenBundle=null) {
+			super(clip, bundle);
+			
+		}
+		
+		override protected function defineAssets():void {
+			registerAsset(new AssetView("settings"));
+		}
+	}
+}
+```
+
