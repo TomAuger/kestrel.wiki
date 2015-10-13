@@ -33,7 +33,10 @@ screen is deactivated (automatically) via its
 
 When a Modal is active, the App's `isModal` property is `true`. Use this on
 ScreenViews to ensure that you are not processing any interactive events while a
-Modal has focus. *Remember that you should be removing most of your event listeners on `deactivate()` anyway, so you may not need to do too much manual checking.*
+Modal has focus. `ScreenView`'s base `activate()` first does an `app.isModal` check, before calling `activateAssets()`, so you can be sure that any `activate()` overrides within your own `AssetViews` will only be called when there is no modal on the screen.
+
+
+*Remember that you should be removing most of your event listeners on `deactivate()` anyway, so you may not need to do too much manual checking.*
 
 
 
