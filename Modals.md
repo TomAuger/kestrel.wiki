@@ -47,7 +47,7 @@ public function setModal(modalText:String, ... modalArgs):void
 
 Gets a Modal from the ModalFactory according to the `modalArgs` you specify (see below). Sets this Modal as the current dialog, clearing the previous dialog, if there was one already up.
 
-The only required argument is `modalText`, which is a String of the text you wish the Modal to say. By default, Modals have a single button, labelled "OK", which dismissed the Modal when clicked.
+The only required argument is `modalText`, which is a String of the text you wish the Modal to say. By default, Modals have a single button, labelled "OK", which dismisses the Modal when clicked.
 
 
 Listening for Modal Events
