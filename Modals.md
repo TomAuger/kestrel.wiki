@@ -149,6 +149,7 @@ app.setModal();
 app.setModal("Go");
 
 // Create a Modal with "OK" and "Cancel" buttons:
+app.setModal("OK", "Cancel");
 app.setModal(2); // Not yet implemented
 
 // Create a Modal with "Yes" and "No" buttons:
