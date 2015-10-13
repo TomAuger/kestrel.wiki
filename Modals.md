@@ -40,8 +40,8 @@ Modal has focus. `ScreenView`'s base `activate()` first does an `app.isModal` ch
 
 `ScreenView` also includes two macro-methods `enterModal()` and `exitModal()`, which are called specifically when a Modal is invoked and dismissed. These methods in turn call `deactivate()` and `activate()` respectively, so any overrides must either call `activate` and `deactivate` themselves, or call `super()` at some point. These methods can be useful when you want your Screen to respond in a very specific way whenever a modal is invoked, that's separate from when `deactivate` or `activate` are invoked from some other event (such as switching to the screen, or bricking the app).
 
-Throwing a Modal
-----------------
+Throwing a Modal (from AppBase)
+-------------------------------
 
 ```actionscript
 public function setModal(modalText:String, ... modalArgs):void
@@ -50,6 +50,18 @@ public function setModal(modalText:String, ... modalArgs):void
 Gets a Modal from the ModalFactory according to the `modalArgs` you specify (see below). Sets this Modal as the current dialog, clearing the previous dialog, if there was one already up.
 
 The only required argument is `modalText`, which is a String of the text you wish the Modal to say. By default, Modals have a single button, labelled "OK", which dismisses the Modal when clicked.
+
+```actionscript
+public function set currentModal(modal:ModalView):void
+```
+
+If you have already defined a modal elsewhere, and have a reference to its `ModalView`, you can simply pass this reference to the `AppBase.currentModal` setter like this:
+
+```actionscript
+app.currentModal = myModal;
+```
+
+`ScreenViews` use this approach to invoke modals that have been defined earlier during the Localization Phase with `defineModals()`. *See `ScreenView.setModal()`*.
 
 
 Listening for Modal Events
