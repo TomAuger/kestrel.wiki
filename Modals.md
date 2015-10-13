@@ -28,13 +28,12 @@ AppBase Methods
 ---------------
 
 Your App can only have one active Modal at a time. When a Modal is active, the
-screen (and all its assets) are deactivated (automatically) via their
-`deactivate()` methods. When the Modal is dismissed, the screen and assets are
-activated via their `activate()` methods.
+screen is deactivated (automatically) via its
+`deactivate()` method (all the Screen's AssetViews will also have their `deactivate()` method called. When the Modal is dismissed, the screen and assets are (re-)activated via their `activate()` methods.
 
 When a Modal is active, the App's `isModal` property is `true`. Use this on
 ScreenViews to ensure that you are not processing any interactive events while a
-Modal has focus.
+Modal has focus. *Remember that you should be removing most of your event listeners on `deactivate()` anyway, so you may not need to do too much manual checking.*
 
 
 
