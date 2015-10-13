@@ -22,7 +22,11 @@ iOSModalView.
 If you are creating a new set of Modals and wish to control which modal is
 actually used based on the number of buttons requested, extend ModalFactory.
 
+### Initializing ModalFactory
 
+the current version of Kestrel requires your app to explicitly initialize ModalFactory, because the current ModalFactory implementation does not actually feature a modal UI. It is up to you to extend ModalFactory and implement a UI, presumably using the `AssetLoader` to load a SWF containing your modals UI (unless you're defining the look-and-feel of your modals directly within your main SWF), or possibly even constructing the modals themselves entirely from code (which is the plan for future versions of Kestrel).
+
+`AppBase` features a `set modalFactory()` setter that you can use within the `initialize()` method to define your `ModalFactory` subclass and give your app global access to it. This trickles down to your `ScreenView`s etc, so don't forget this step (for now).
 
 AppBase and ScreenView Methods
 ---------------
