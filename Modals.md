@@ -24,7 +24,7 @@ actually used based on the number of buttons requested, extend ModalFactory.
 
 
 
-AppBase Methods
+AppBase and ScreenView Methods
 ---------------
 
 Your App can only have one active Modal at a time. When a Modal is active, the
@@ -38,8 +38,7 @@ Modal has focus. `ScreenView`'s base `activate()` first does an `app.isModal` ch
 
 *Remember that you should be removing most of your event listeners on `deactivate()` anyway, so you may not need to do too much manual checking.*
 
-
-
+`ScreenView` also includes two macro-methods `enterModal()` and `exitModal()`, which are called specifically when a Modal is invoked and dismissed. These methods in turn call `deactivate()` and `activate()` respectively, so any overrides must either call `activate` and `deactivate` themselves, or call `super()` at some point. These methods can be useful when you want your Screen to respond in a very specific way whenever a modal is invoked, that's separate from when `deactivate` or `activate` are invoked from some other event (such as switching to the screen, or bricking the app).
 
 Throwing a Modal
 ----------------
