@@ -89,6 +89,14 @@ public function getModalComponentText(alertID:String, component:String):String
 
 Like all Localizer methods, it is up to you to implement this method in your app by subclassing Localizer. Typically, Kestrel apps will use an XML file to define localized strings, so the job of this method would be to traverse your XML file and locate the relevant component text. You do not need to use this method, indeed, `ScreenView` itself does not call this method - but if you're planning on using the Localizer, you might as well employ it to localize your modals too, no?
 
+```actionscript
+public function addModal(id:String, bodyText:String = "", ... modalArgs):ModalView
+```
+
+This is the easiest way to pre-define your modals within the context of a Kestrel `ScreenView`. Refer to `ModalFactory.getModal()` for a more complete description of how the modal args work (or see below in this Wiki).
+
+If you are using `addModal()` from within `ScreenView.defineModals()` you'll have a reference to the Localizer, so you have an opportunity to pass in pre-localized text for your modal in the bodyText (and button definition) arguments.
+
 
 
 Listening for Modal Events
