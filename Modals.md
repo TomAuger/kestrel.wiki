@@ -40,8 +40,7 @@ Modal has focus. `ScreenView`'s base `activate()` first does an `app.isModal` ch
 
 `ScreenView` also includes two macro-methods `enterModal()` and `exitModal()`, which are called specifically when a Modal is invoked and dismissed. These methods in turn call `deactivate()` and `activate()` respectively, so any overrides must either call `activate` and `deactivate` themselves, or call `super()` at some point. These methods can be useful when you want your Screen to respond in a very specific way whenever a modal is invoked, that's separate from when `deactivate` or `activate` are invoked from some other event (such as switching to the screen, or bricking the app).
 
-Throwing a Modal (from AppBase)
--------------------------------
+### Throwing a Modal (from AppBase)
 
 ```actionscript
 public function setModal(modalText:String, ... modalArgs):void
@@ -62,6 +61,34 @@ app.currentModal = myModal;
 ```
 
 `ScreenViews` use this approach to invoke modals that have been defined earlier during the Localization Phase with `defineModals()`. *See `ScreenView.setModal()`*.
+
+
+### Defining and Throwing Modals from ScreenView
+
+`ScreenView` provides a number of helper methods designed to make it easier to:
+
+* Pre-define the modals that could possibly appear on that Screen
+* Localize your modal text and buttons using the Localizer
+* Throw a modal by just providing the modal ID
+
+Learning and using these convenience methods will make for simpler and easier to read code.
+
+```actionscript
+protected function defineModals(localizer:Localizer):void // Kestrel 2.0+
+```
+
+Starting in Kestrel 2.0, `defineModals()` will be available within the Localization Phase to provide a best-practices "hook" in which to define the modals that are available to a Screen.
+
+Individual `ScreenViews` can define their modals here. If you have a set of modals that are common to the app or to a group of screens, you might consider creating a parent subclass of `ScreenView` that defines those modals this way, and which all relevant screens subclass.
+
+`defineModals` has access to the Localizer, which itself defines an abstract method called `getModalComponentText()`. The signature for this is:
+
+```actionscript
+public function getModalComponentText(alertID:String, component:String):String
+```
+
+Like all Localizer methods, it is up to you to implement this method in your app by subclassing Localizer. Typically, Kestrel apps will use an XML file to define localized strings, so the job of this method would be to traverse your XML file and locate the relevant component text. You do not need to use this method, indeed, `ScreenView` itself does not call this method - but if you're planning on using the Localizer, you might as well employ it to localize your modals too, no?
+
 
 
 Listening for Modal Events
