@@ -102,6 +102,24 @@ This is the easiest way to pre-define your modals within the context of a Kestre
 If you are using `addModal()` from within `ScreenView.defineModals()` you'll have a reference to the Localizer, so you have an opportunity to pass in pre-localized text for your modal in the bodyText (and button definition) arguments.
 
 
+Using Modals in Your Kestrel App
+--------------------------------
+Currently, the default Modal implementation in Kestrel does not have any UI, so if you use the ModalFactory and ModalView as-is "out of the box", you will throw a `FlashConstructionError` as Kestrel looks for a DisplayObject for your Modal's default button (the "OK" button - named `ok`).
+
+The very minimum you need to do is to subclass `ModalFactory` and override its `getModalClip()` method, that is used to locate/generate/select the DisplayObject that will be used as the UI for your modal.
+
+Some implementations have the Modals as hidden layers on the Screen / stage itself, so you can pass the instance name of the modal clip.
+
+Other implementation have the Modals as Library Items within the main SWF, in which case you would pass the ClassName (as a String) to `new ModalView()`.
+
+Yet other implementations define all the modal UIs within an external SWF file, that would be loaded in at runtime.
+
+```actionscript
+protected function getModalClip(buttons:Vector.<ModalButtonData>):DisplayObjectContainer
+```
+
+`getModalClip` gets a reference to all the buttons defined in your call to `getModal()`. This allows you to send a different clip to the ModalView constructor, depending on the number of buttons. We see this in the native iOS implementation where 1- and 2-button Modals have a certain layout, whereas 3+ button modals (called "Action Sheets" in Apple parlance) have a vertical layout (at least as of iOS9, when this documentation was written).
+
 
 Listening for Modal Events
 --------------------------
