@@ -104,7 +104,7 @@ If you are using `addModal()` from within `ScreenView.defineModals()` you'll hav
 
 Using Modals in Your Kestrel App
 --------------------------------
-Currently, the default Modal implementation in Kestrel does not have any UI, so if you use the ModalFactory and ModalView as-is "out of the box", you will throw a `FlashConstructionError` as Kestrel looks for a DisplayObject for your Modal's default button (the "OK" button - named `ok`).
+Currently, the default Modal implementation in Kestrel does not have any UI, so if you use the ModalFactory and ModalView as-is "out of the box", your app will enter `isModal` but there will not be any visible change on the screen (your traces will show a Modal has been created) and more dramatically, your screen's interactivity will suspend and you won't have any way to dismiss the modal and resume normal interactivity.
 
 The very minimum you need to do is to subclass `ModalFactory` and override its `getModalClip()` method, that is used to locate/generate/select the DisplayObject that will be used as the UI for your modal.
 
