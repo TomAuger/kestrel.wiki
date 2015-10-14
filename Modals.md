@@ -120,6 +120,19 @@ protected function getModalClip(buttons:Vector.<ModalButtonData>):DisplayObjectC
 
 `getModalClip` gets a reference to all the buttons defined in your call to `getModal()`. This allows you to send a different clip to the ModalView constructor, depending on the number of buttons. We see this in the native iOS implementation where 1- and 2-button Modals have a certain layout, whereas 3+ button modals (called "Action Sheets" in Apple parlance) have a vertical layout (at least as of iOS9, when this documentation was written).
 
+### Mimimum UI Requirements
+
+Whichever method you choose for instantiating your ModalView's UI, you will at the very least require a named DisplayObject instance for each button that you will be defining.
+
+Default buttons are:
+
+1. "ok"
+2. "cancel"
+3. "misc"
+
+These are defined in the ModalView constants `BUTTON_OK`, `BUTTON_CANCEL`, `BUTTON_MISC`.
+
+If you are only implementing 1-button modals (or default modals that have only 1 button) then you merely need to have a DisplayObject with an instance name of `ok` as a child of the DisplayObjectContainer that ends up getting passed / created by the ModalView.
 
 Listening for Modal Events
 --------------------------
