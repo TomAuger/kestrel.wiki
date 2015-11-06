@@ -75,7 +75,7 @@ See more in this Wiki about troubleshooting errors (yet to be written).
 Kestrel's `AppBase` class has done and set up a ton of stuff for you, such as what happens when the user switches to take a phone call, or changes device orientation. But you can harness so much more. Here are some things you'll want to learn about to take advantage of the Kestrel framework:
 
 * Handling different Operating Systems (iOS, Android etc)
-* Setting up your ScreenList and switching between Screens
+* [Setting up your ScreenList and switching between Screens](ScreenLists and Routing)
 * Handling animated screen Transitions
 * Adding interactive Assets to your Screens
 * Localizing your app (supporting multiple languages)
