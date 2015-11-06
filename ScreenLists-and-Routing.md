@@ -66,7 +66,23 @@ package {
 }
 ```
 
-This scaffolding implements `getScreenbundles()` in accordance with the `IScreenList` interface "contract", and returns a (empty) Vector of `<ScreenBundle>`s. At the moment, not terribly useful.
+This scaffolding implements `getScreenbundles()` in accordance with the `IScreenList` interface "contract", and returns a (empty) Vector of `<ScreenBundle>`s. At the moment, not terribly useful, other than to keep things clean and simple for the purpose of illustrating the concept.
+
+## Using your ScreenList with the App
+
+Once you have created (or started to create) your ScreenList, you need to tell your App to use it in order to:
+
+* Hide any screens in the main FLA so that only one Screen (usually your "loader" screen) is showing at a time
+* Kick off the loading of any additional Screens that might be located in external SWFs (see "ScreenBundles", below)
+* Let the ScreenRouter know the names of all of these screens so that you can easily transition to any screen from pretty much anywhere in your code using `ScreenRouter.setScreen()`.
+
+This needs to be done very early on in the App's startup cycle. The best place to do this is within your App's `initialize()` method.
+
+```ActionScript3
+override protected function initialize():void {
+	screenList = new ScreenList();
+}
+```
 
 ## Defining ScreenBundles
 
