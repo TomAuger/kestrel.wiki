@@ -6,6 +6,10 @@ Kestrel is an Adobe AIR framework using ActionScript 3.0 and the Adobe Flash IDE
 
 Kestrel was created for developers who wanted to be able to leverage the power of the Flash IDE for creating assets, screens and interactions (like we did in the good ol' days of Flash), without getting all up inside FlashBuilder, Flex, MXML, SWCs and all that jazz. But it still allows a very modular approach to loading assets, and allows your app to be "split" into multiple SWFs (generally corresponding to different "sections" of the app).
 
+##Version Notes
+
+This Wiki is being written for **Kestrel V2.0**, which is NOT currently on the Master branch. 
+
 ##Where to go from here
 
 Admittedly, there's not a lot going on in the way of GitHub documentation yet. I've tried to do a reasonable job of ASDoc-style inline documentation, so there is a lot to be learned by just jumping in and looking at the code.
