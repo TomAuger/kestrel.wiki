@@ -1,4 +1,20 @@
-Localization (l10n) is the process of making a single app multi-lingual. How the app decides which language to select is up to you - but generally you want to query the device's language and use that as a starting point.
+Localization (l10n) is the process of making a single app multi-lingual. One of Kestrel's principal features is making the localization process much more straightforward for you. 
+
+## How Kestrel Helps with l10n##
+
+* Makes it easy to provide translation files for all your strings using XML (or any other storage method you'd like to implement, including flat files or databases)
+* Handles language switching on-the-fly (but doesn't implement the UI for that)
+* Automatically translates all Assets registered with your Screens during a dedicated `localize()` phase
+
+### Future Features
+
+* Already implemented in a private branch, will handle automatic locale detection (with fallbacks) based on the device's OS settings.
+
+## How Localization Works in Kestrel
+
+* All Screens and Assets have a `setText()` method that can be used on any TextField to populate that field. This solves many of the typographic headaches that you'll invariably encounter with Adobe AIR.
+* All Screens and Assets have a `localize()` phase in their lifecycle that is the specific place to perform localization of all text strings on that Screen or Asset. You generally don't touch the Screen's `localize()` method, as it is simply responsible for calling `localize()` on all the Assets that are registered with that Screen.
+* During (and *only* during) the `localize()` phase, your Assets get a reference to the `Localizer`, which you would typically extend to meet the string requirements of your app. The Localizer follows the [`Proxy` Design Pattern](https://sourcemaking.com/design_patterns/proxy) and is basically the interface between your Assets and your localized strings. The default Localizer assumes your strings are stored as XML files which are read in on-demand.
 
 ## Localization principles
 
